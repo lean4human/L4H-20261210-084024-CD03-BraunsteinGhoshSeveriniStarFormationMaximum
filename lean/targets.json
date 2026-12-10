@@ -24,6 +24,30 @@
           "value": "这个猜想问，在每组固定的二体系统维数下，星图能否使归一化图拉普拉斯矩阵的形成纠缠达到最大。"
         }
       },
+      "review": {
+        "boundary_cases": "Products below two give no qualifying graph. Single-factor dimensions of one are in scope for a product of at least two, and zero eigenvalues contribute zero to entropy.",
+        "correspondence": {
+          "conclusion": "The target bounds each graph’s formation by the first-label star’s formation. The star belongs to the same comparison class, which yields equality with the maximum.",
+          "correspondence": "Fin p times Fin q gives the basis labels. Removing loops preserves the normalized Laplacian. Tracing the second subsystem gives the same pure-state entropy as tracing the first.",
+          "definitions": "The source graph state is the trace-normalized combinatorial Laplacian. Formation is the infimum of weighted reduced pure-state entropies in bits over finite ensembles of that state.",
+          "hypotheses": "The product space is fixed within each comparison. Connectedness and existence of a nonloop edge give physically defined graph density matrices on at least two vertices.",
+          "reviewer": "site-review-ZH8jrHHVB7MU1WnG0yPC72ZGZyNXCPShiW08pvxt9kM",
+          "scope": "The target ranges over all admissible factorizations and connected graphs in the original conjecture. Problems and Conjectures 6.1 through 6.6 have separate source coordinates.",
+          "source_statement": "Conjecture 6.7 on page 18 asks whether, for each product dimension, the star attains the maximum entanglement of formation among connected graph density matrices."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib for finite simple graphs, the Laplacian, Hermitian eigenvalues, logarithms, and real infima. The target defines its own ensemble and graph-state expressions.",
+        "domains": "Dimensions range over natural numbers and the nonempty edge hypothesis entails a product of at least two. Density matrices act over the corresponding finite complex product basis.",
+        "evidence": {
+          "audit_sha256": "582720d348ba3d57ec04454cdcfcc794c5969d9672db0c2f1c02560c4b063f07",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bd34ac2d960fde90664105ea07855c7d739cb8d21317bf51b7d2cad4900bf8fe"
+        },
+        "nonvacuity": "The rooted star is an admissible graph in each allowed dimension. Spectral decomposition gives a finite admissible pure-state ensemble for every normalized graph Laplacian.",
+        "preparer": "site-publication-77a11ef5fd2b7cdcdbd3bf4b2c5246c955c7ea68",
+        "reviewer": "site-review-ZH8jrHHVB7MU1WnG0yPC72ZGZyNXCPShiW08pvxt9kM",
+        "source_sha256": "f89261eec1a0dddcd5b5fd02aa54dfbaf58361a6b46f4ccfd50cd3bd88f2d713",
+        "target_digest": "19c91c72621913c70a8cbaf1a27e1ee7a00ac47a1821f314c7d09e69d60870f4"
+      },
       "source": {
         "authors": [
           "Samuel L. Braunstein",
@@ -36,7 +60,7 @@
         "revision": "77a11ef5fd2b7cdcdbd3bf4b2c5246c955c7ea68",
         "sha256": "f89261eec1a0dddcd5b5fd02aa54dfbaf58361a6b46f4ccfd50cd3bd88f2d713"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "19c91c72621913c70a8cbaf1a27e1ee7a00ac47a1821f314c7d09e69d60870f4"
     }
   }
