@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every factorization $n=pq\\ge 2$ into positive integers, take the product basis of $\\mathbb{C}^p\\otimes\\mathbb{C}^q$ as the vertex labels. Among all connected simple graphs $G$ on this vertex set,",
+      "id": "product-labelled-connected-graphs",
+      "lean_fragment": "  ∀ (p q : ℕ) (G : SimpleGraph (Fin p × Fin q)), G.Connected → G.edgeSet.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $G$ with at least one edge, write $L(G)=D(G)-A(G)$ for its combinatorial Laplacian, where $D(G)$ is the diagonal degree matrix and $A(G)$ is the adjacency matrix. Its density matrix is $\\sigma(G)=L(G)/\\operatorname{tr}L(G)$, with $\\operatorname{tr}L(G)=\\sum_{v\\in V(G)}\\deg_G(v)$.",
+      "id": "normalized-laplacian",
+      "lean_fragment": "noncomputable def BGSStar.degreeSum {p q : ℕ} (G : SimpleGraph (Fin p × Fin q)) : ℕ := by\n  classical\n  exact ∑ v, G.degree v\n\nnoncomputable def BGSStar.sigma {p q : ℕ}\n    (G : SimpleGraph (Fin p × Fin q)) : Matrix (Fin p × Fin q) (Fin p × Fin q) ℂ := by\n  classical\n  exact ((1 / (BGSStar.degreeSum G : ℝ) : ℝ) : ℂ) • G.lapMatrix ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "over finite decompositions $\\rho=\\sum_i w_i|\\psi_i\\rangle\\langle\\psi_i|$ into unit pure states $|\\psi_i\\rangle$, with $w_i\\ge 0$ and $\\sum_i w_i=1$.",
+      "id": "finite-pure-ensembles",
+      "lean_fragment": "structure BGSStar.Ensemble {p q : ℕ}\n    (ρ : Matrix (Fin p × Fin q) (Fin p × Fin q) ℂ) where\n  N : ℕ\n  weight : Fin N → ℝ\n  nonneg : ∀ i, 0 ≤ weight i\n  le_one : ∀ i, weight i ≤ 1\n  total : ∑ i, weight i = 1\n  psi : Fin N → ((Fin p × Fin q) → ℂ)\n  unit : ∀ i, ∑ x, ‖psi i x‖ ^ 2 = 1\n  average : ∑ i, (weight i : ℂ) • BGSStar.rankOneDensity (psi i) = ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $S$ is von Neumann entropy in bits and $\\operatorname{tr}_B$ traces out the second factor.",
+      "id": "reduced-state-entropy",
+      "lean_fragment": "noncomputable def BGSStar.entropyBits {p : ℕ} (τ : Matrix (Fin p) (Fin p) ℂ) : ℝ :=\n  if hτ : τ.IsHermitian then\n    (∑ i, Real.negMulLog (hτ.eigenvalues i)) / Real.log 2\n  else 0\n\nnoncomputable def BGSStar.ensembleCost {p q : ℕ}\n    {ρ : Matrix (Fin p × Fin q) (Fin p × Fin q) ℂ} (e : BGSStar.Ensemble ρ) : ℝ :=\n  ∑ i, e.weight i * BGSStar.entropyBits (BGSStar.partialTraceRight (BGSStar.rankOneDensity (e.psi i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a density matrix $\\rho$ on the fixed product space, $E_F(\\rho)$ is the infimum of $\\sum_i w_i S(\\operatorname{tr}_B(|\\psi_i\\rangle\\langle\\psi_i|))$",
+      "id": "formation-infimum",
+      "lean_fragment": "noncomputable def BGSStar.ensembleCost {p q : ℕ}\n    {ρ : Matrix (Fin p × Fin q) (Fin p × Fin q) ℂ} (e : BGSStar.Ensemble ρ) : ℝ :=\n  ∑ i, e.weight i * BGSStar.entropyBits (BGSStar.partialTraceRight (BGSStar.rankOneDensity (e.psi i)))\n\n/-- The infimum of the average reduced-state entropy over finite pure-state ensembles. -/\nnoncomputable def BGSStar.formation {p q : ℕ}\n    (ρ : Matrix (Fin p × Fin q) (Fin p × Fin q) ℂ) : ℝ :=\n  sInf {t | ∃ e : BGSStar.Ensemble ρ, t = BGSStar.ensembleCost e}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Among all connected simple graphs $G$ on this vertex set, the star $K_{1,n-1}$ centered at the first product-basis label maximizes entanglement of formation.\n$$\n\\max_G E_F(\\sigma(G))=E_F(\\sigma(K_{1,n-1})).\n$$",
+      "id": "rooted-star-maximum",
+      "lean_fragment": "def BGSStar.starGraph (p q : ℕ) : SimpleGraph (Fin p × Fin q) :=\n  if h : 0 < p ∧ 0 < q then\n    SimpleGraph.starGraph (⟨0, h.1⟩, ⟨0, h.2⟩)\n  else ⊥\n\n/-- Braunstein–Ghosh–Severini, arXiv:quant-ph/0406165v2, §6, Conjecture 6.7, p. 18. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p q : ℕ) (G : SimpleGraph (Fin p × Fin q)), G.Connected → G.edgeSet.Nonempty →\n    BGSStar.formation (BGSStar.sigma G) ≤ BGSStar.formation (BGSStar.sigma (BGSStar.starGraph p q))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-77a11ef5fd2b7cdcdbd3bf4b2c5246c955c7ea68",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition fixes product-basis labels and expresses the attained maximum as a pointwise upper bound. It encodes the normalized Laplacian and the finite pure-state convex roof explicitly.",
+      "credit": "Samuel L. Braunstein, Sibasish Ghosh, and Simone Severini posed Conjecture 6.7 in arXiv:quant-ph/0406165v2. The TrureTuring declaration cited in the entry supplies the later formal refutation.",
+      "motivation": "The graph Laplacian defines a mixed quantum state. The conjecture asks whether the rooted star maximizes its entanglement of formation for every fixed bipartite dimension.",
+      "statement": "For every factorization $n=pq\\ge 2$ into positive integers, take the product basis of $\\mathbb{C}^p\\otimes\\mathbb{C}^q$ as the vertex labels. Among all connected simple graphs $G$ on this vertex set, the star $K_{1,n-1}$ centered at the first product-basis label maximizes entanglement of formation.\n$$\n\\max_G E_F(\\sigma(G))=E_F(\\sigma(K_{1,n-1})).\n$$",
+      "title": "Braunstein–Ghosh–Severini Conjecture 6.7 on the Star Maximum for Entanglement of Formation"
+    },
+    "zh": {
+      "contribution": "Lean 用积基标号固定比较空间，通过逐图上界刻画星图达到最大值，并明确实现以迹归一化的组合拉普拉斯和有限纯态系综的下确界。",
+      "credit": "Samuel L. Braunstein、Sibasish Ghosh 和 Simone Severini 在 arXiv:quant-ph/0406165v2 提出猜想 6.7。题目引文中固定提交的 TrureTuring 声明给出了后来的形式化否证。",
+      "motivation": "图拉普拉斯矩阵可以构造混合量子态。原猜想询问在每组固定的二体系统维数下，以第一个积基标号为中心的星图能否达到形成纠缠最大值。",
+      "statement": "对每个正整数分解 $n=pq\\ge 2$，以 $\\mathbb{C}^p\\otimes\\mathbb{C}^q$ 的积基为顶点标号。在此顶点集上的所有连通简单图 $G$ 中，以第一个积基标号为中心的星图 $K_{1,n-1}$ 达到形成纠缠的最大值。\n$$\n\\max_G E_F(\\sigma(G))=E_F(\\sigma(K_{1,n-1})).\n$$",
+      "title": "Braunstein–Ghosh–Severini 猜想 6.7（星图的形成纠缠极大值）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-084024-CD03-BraunsteinGhoshSeveriniStarFormationMaximum",
+  "review_scope": {
+    "boundary_cases": "Products below two give no qualifying graph. Single-factor dimensions of one are in scope for a product of at least two, and zero eigenvalues contribute zero to entropy.",
+    "correspondence": {
+      "conclusion": "The target bounds each graph’s formation by the first-label star’s formation. The star belongs to the same comparison class, which yields equality with the maximum.",
+      "correspondence": "Fin p times Fin q gives the basis labels. Removing loops preserves the normalized Laplacian. Tracing the second subsystem gives the same pure-state entropy as tracing the first.",
+      "definitions": "The source graph state is the trace-normalized combinatorial Laplacian. Formation is the infimum of weighted reduced pure-state entropies in bits over finite ensembles of that state.",
+      "hypotheses": "The product space is fixed within each comparison. Connectedness and existence of a nonloop edge give physically defined graph density matrices on at least two vertices.",
+      "reviewer": "site-review-ZH8jrHHVB7MU1WnG0yPC72ZGZyNXCPShiW08pvxt9kM",
+      "scope": "The target ranges over all admissible factorizations and connected graphs in the original conjecture. Problems and Conjectures 6.1 through 6.6 have separate source coordinates.",
+      "source_statement": "Conjecture 6.7 on page 18 asks whether, for each product dimension, the star attains the maximum entanglement of formation among connected graph density matrices."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib for finite simple graphs, the Laplacian, Hermitian eigenvalues, logarithms, and real infima. The target defines its own ensemble and graph-state expressions.",
+    "domains": "Dimensions range over natural numbers and the nonempty edge hypothesis entails a product of at least two. Density matrices act over the corresponding finite complex product basis.",
+    "nonvacuity": "The rooted star is an admissible graph in each allowed dimension. Spectral decomposition gives a finite admissible pure-state ensemble for every normalized graph Laplacian.",
+    "preparer": "site-publication-77a11ef5fd2b7cdcdbd3bf4b2c5246c955c7ea68",
+    "reviewer": "site-review-ZH8jrHHVB7MU1WnG0yPC72ZGZyNXCPShiW08pvxt9kM",
+    "source_sha256": "f89261eec1a0dddcd5b5fd02aa54dfbaf58361a6b46f4ccfd50cd3bd88f2d713",
+    "target_digest": "19c91c72621913c70a8cbaf1a27e1ee7a00ac47a1821f314c7d09e69d60870f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Samuel L. Braunstein",
+      "Sibasish Ghosh",
+      "Simone Severini"
+    ],
+    "locator": "§6, Conjecture 6.7, p. 18 (PDF p. 18).",
+    "path": "README.md",
+    "prior_credit": "Samuel L. Braunstein, Sibasish Ghosh, and Simone Severini posed Conjecture 6.7. TrureTuring’s fixed Lean declaration BraunsteinGhoshSeveriniStarRefutation.result refutes it using a connected graph on a 2 × 64 product basis.",
+    "revision": "77a11ef5fd2b7cdcdbd3bf4b2c5246c955c7ea68",
+    "sha256": "f89261eec1a0dddcd5b5fd02aa54dfbaf58361a6b46f4ccfd50cd3bd88f2d713"
+  },
+  "source_digest": "f89261eec1a0dddcd5b5fd02aa54dfbaf58361a6b46f4ccfd50cd3bd88f2d713",
+  "sources": {
+    "README.md": {
+      "sha256": "f89261eec1a0dddcd5b5fd02aa54dfbaf58361a6b46f4ccfd50cd3bd88f2d713"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\nopen Matrix\n\nnoncomputable def BGSStar.rankOneDensity {V : Type*} [Fintype V] (ψ : V → ℂ) :\n    Matrix V V ℂ :=\n  vecMulVec ψ (star ψ)\n\nnoncomputable def BGSStar.partialTraceRight {A B : Type*} [Fintype B]\n    (ρ : Matrix (A × B) (A × B) ℂ) : Matrix A A ℂ :=\n  fun a a' => ∑ b, ρ (a, b) (a', b)\n\n/-- A finite pure-state ensemble with average density matrix `ρ`. -/\nstructure BGSStar.Ensemble {p q : ℕ}\n    (ρ : Matrix (Fin p × Fin q) (Fin p × Fin q) ℂ) where\n  N : ℕ\n  weight : Fin N → ℝ\n  nonneg : ∀ i, 0 ≤ weight i\n  le_one : ∀ i, weight i ≤ 1\n  total : ∑ i, weight i = 1\n  psi : Fin N → ((Fin p × Fin q) → ℂ)\n  unit : ∀ i, ∑ x, ‖psi i x‖ ^ 2 = 1\n  average : ∑ i, (weight i : ℂ) • BGSStar.rankOneDensity (psi i) = ρ\n\n/-- Von Neumann entropy in bits on Hermitian matrices. -/\nnoncomputable def BGSStar.entropyBits {p : ℕ} (τ : Matrix (Fin p) (Fin p) ℂ) : ℝ :=\n  if hτ : τ.IsHermitian then\n    (∑ i, Real.negMulLog (hτ.eigenvalues i)) / Real.log 2\n  else 0\n\nnoncomputable def BGSStar.ensembleCost {p q : ℕ}\n    {ρ : Matrix (Fin p × Fin q) (Fin p × Fin q) ℂ} (e : BGSStar.Ensemble ρ) : ℝ :=\n  ∑ i, e.weight i * BGSStar.entropyBits (BGSStar.partialTraceRight (BGSStar.rankOneDensity (e.psi i)))\n\n/-- The infimum of the average reduced-state entropy over finite pure-state ensembles. -/\nnoncomputable def BGSStar.formation {p q : ℕ}\n    (ρ : Matrix (Fin p × Fin q) (Fin p × Fin q) ℂ) : ℝ :=\n  sInf {t | ∃ e : BGSStar.Ensemble ρ, t = BGSStar.ensembleCost e}\n\nnoncomputable def BGSStar.degreeSum {p q : ℕ} (G : SimpleGraph (Fin p × Fin q)) : ℕ := by\n  classical\n  exact ∑ v, G.degree v\n\nnoncomputable def BGSStar.sigma {p q : ℕ}\n    (G : SimpleGraph (Fin p × Fin q)) : Matrix (Fin p × Fin q) (Fin p × Fin q) ℂ := by\n  classical\n  exact ((1 / (BGSStar.degreeSum G : ℝ) : ℝ) : ℂ) • G.lapMatrix ℂ\n\ndef BGSStar.starGraph (p q : ℕ) : SimpleGraph (Fin p × Fin q) :=\n  if h : 0 < p ∧ 0 < q then\n    SimpleGraph.starGraph (⟨0, h.1⟩, ⟨0, h.2⟩)\n  else ⊥\n\n/-- Braunstein–Ghosh–Severini, arXiv:quant-ph/0406165v2, §6, Conjecture 6.7, p. 18. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p q : ℕ) (G : SimpleGraph (Fin p × Fin q)), G.Connected → G.edgeSet.Nonempty →\n    BGSStar.formation (BGSStar.sigma G) ≤ BGSStar.formation (BGSStar.sigma (BGSStar.starGraph p q))\n",
+    "state": "preparing",
+    "target_digest": "19c91c72621913c70a8cbaf1a27e1ee7a00ac47a1821f314c7d09e69d60870f4"
+  },
+  "target_id": "proposition"
+}
