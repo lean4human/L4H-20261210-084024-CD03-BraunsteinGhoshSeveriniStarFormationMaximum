@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero factor or a singleton basis admits no edge. When one factor equals one and the other is at least two, the family remains in scope.",
+      "clause": "product-labelled-connected-graphs",
+      "conclusion": "The universally quantified graph supplies the candidate formation value to compare with the rooted star at the same dimensions.",
+      "definitions": "The product of the two finite index types gives the basis labels in §4.1. SimpleGraph describes undirected adjacency by unordered distinct endpoints.",
+      "dependencies": "The source uses product-basis labels for a graph on pq vertices. The target uses Mathlib finite indices and SimpleGraph connectivity on that basis.",
+      "hypotheses": "Connectedness is the paper’s one-component condition. Existence of a nonloop edge enforces the graph-state domain from §2.1.",
+      "nonvacuity": "For each admissible product there are at least two distinct vertices. The rooted star is connected and has at least one edge.",
+      "quantifiers": "For every ordered pair of positive dimensions with product at least two, the proposition ranges over every graph on the corresponding labelled product basis.",
+      "scope_and_credit": "This is Braunstein, Ghosh, and Severini’s full connected labelled graph comparison in Conjecture 6.7, with no restriction to trees or two qubits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper allows loops but excludes graphs with only loops. It states that adding or deleting loops leaves L unchanged, and §5.2 confirms their absence from sigma.",
+      "clause": "normalized-laplacian",
+      "conclusion": "The real symmetric positive semidefinite Laplacian becomes a complex positive semidefinite density matrix with trace one, as in Definition 2.2.",
+      "definitions": "For a simple graph the diagonal of D minus A is the degree, so its trace equals the degree sum. The target multiplies the Laplacian by the reciprocal of this trace.",
+      "dependencies": "Section 2.1 and Definition 2.2 fix the normalization. The target uses Mathlib graph degrees and lapMatrix together with scalar coercion to complex matrices.",
+      "hypotheses": "At least one edge between distinct vertices gives positive trace. The same requirement holds for the rooted star because the basis has at least two labels.",
+      "nonvacuity": "The Laplacian of a loopless graph with an edge has degree sum at least two. Normalization therefore uses a nonzero denominator throughout the comparison.",
+      "quantifiers": "The normalized Laplacian is used for each graph G and for its comparison star on the same labelled vertices and the same bipartition.",
+      "scope_and_credit": "Removing loops preserves adjacency between distinct vertices, connectedness, and L divided by its trace. The loop-sensitive sigma-circle in §4.2 is a different construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty length would make the total of the weights zero and cannot satisfy the unit total. Terms with zero weight are allowed and leave the average and cost unchanged.",
+      "clause": "finite-pure-ensembles",
+      "conclusion": "The structure enumerates exactly the finite pure-state decompositions whose costs enter the formation infimum on the fixed product space.",
+      "definitions": "Each unit ket gives its rank-one projector, and the weighted sum of these projectors must be the original density matrix entry by entry.",
+      "dependencies": "The paper indexes the ensemble and its costs by N. Its displayed state-sum uses n where the ensemble length is N, read consistently with the surrounding ensemble definition.",
+      "hypotheses": "Each weight is nonnegative, the weights sum to one, and each pure vector has squared norm one. The extra upper bound on a weight follows from these conditions.",
+      "nonvacuity": "The spectral theorem provides a finite decomposition of each positive semidefinite trace-one matrix into unit eigenvectors with probability weights.",
+      "quantifiers": "Each density matrix has its own class of ensembles, ranging over every finite length N and all weight and vector choices satisfying the ensemble equations.",
+      "scope_and_credit": "The finite pure-state ensemble follows the definition preceding Conjectures 6.6 and 6.7 in the cited v2. Both the source and target allow varying ensemble length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues contribute zero under the source convention. A one-dimensional subsystem gives zero pure-state entropy because the reduction has one nonzero eigenvalue equal to one.",
+      "clause": "reduced-state-entropy",
+      "conclusion": "This entropy matches the term in the source ensemble average. The two choices of traced subsystem yield the same entropy for pure states by Schmidt decomposition.",
+      "definitions": "The reduction sums the matrix entries over the common second index, yielding the first subsystem matrix. Entropy sums negative eigenvalue times its logarithm and divides by ln 2.",
+      "dependencies": "The rank-one constructor and partial trace appear in Target.lean lines 6 to 12. The entropy uses Mathlib Hermitian eigenvalues, Real.negMulLog, and Real.log.",
+      "hypotheses": "The vectors have unit norm, so the projector and its reduction are positive semidefinite Hermitian matrices of trace one. These inputs use the Hermitian entropy branch.",
+      "nonvacuity": "Every finite spectral ensemble has normalized pure terms, which give reduced density matrices on which the entropy is a finite real number.",
+      "quantifiers": "For each element of each finite ensemble, evaluate the von Neumann entropy of its reduced rank-one pure-state projector.",
+      "scope_and_credit": "The partial trace convention chooses X = B among the two alternatives in the paper. The equivalence is applied to the pure terms of the ensemble.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The spectral ensemble gives an admissible finite cost. Nonnegative probability weights and reduced-state entropies bound all admissible costs below by zero.",
+      "clause": "formation-infimum",
+      "conclusion": "The resulting value is the entanglement of formation used on both sides of Conjecture 6.7 and in the frozen target.",
+      "definitions": "One cost is the sum of each probability weight times the entropy of the corresponding reduced pure state. The sInf set consists of precisely those costs.",
+      "dependencies": "The convex-roof expression uses BGSStar.Ensemble, BGSStar.ensembleCost, and the real infimum. It depends on the graph density and reduction definitions already reviewed.",
+      "hypotheses": "For the graph and star states in the comparison, the positive semidefinite trace-one requirement guarantees the existence of finite pure-state ensembles.",
+      "nonvacuity": "The cost set is inhabited for every graph state under comparison. The infimum compares actual feasible decompositions in both terms of the inequality.",
+      "quantifiers": "For each input density matrix and fixed bipartition, take the infimum over the costs of all finite ensembles with that average density matrix.",
+      "scope_and_credit": "The infimum is over arbitrary finite pure ensembles for each input, as in the paper. Its range includes the edge ensemble and may yield a lower value than its cost.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the connected simple graph is the two-vertex star itself. When a factor is one, the product-basis comparison remains meaningful and its pure-state entropies vanish.",
+      "clause": "rooted-star-maximum",
+      "conclusion": "The paper’s maximum equals the star value exactly when every candidate formation value is at most the star value, because the star attains that bound in the comparison family.",
+      "definitions": "The star has exactly the edges joining the first product label to every other label. The paper’s v1 corresponds to the pair of zero indices in the Lean definition.",
+      "dependencies": "The target uses Mathlib starGraph at the first product label. The equivalence with an attained maximum uses the normalized graph states and the same formation functional on both sides.",
+      "hypotheses": "A connected graph with a nonempty edge set has at least two labels. Its comparison star on the same basis satisfies the same connectedness and edge requirements.",
+      "nonvacuity": "The class of labelled graphs on the finite vertex set is finite and contains the rooted star. The maximum is taken over a nonempty set of finite real values.",
+      "quantifiers": "The graph maximum is taken separately for each admissible ordered factorization. The target requires the upper bound against the same star for every connected graph at those dimensions.",
+      "scope_and_credit": "The positive statement is the authors’ Conjecture 6.7 as posed in 2006 v2. The TrureTuring result cited in prior credit supplies a later formal negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bd34ac2d960fde90664105ea07855c7d739cb8d21317bf51b7d2cad4900bf8fe",
+  "repository": "lean4human/L4H-20261210-084024-CD03-BraunsteinGhoshSeveriniStarFormationMaximum",
+  "reviewer_operation": "site-review-ZH8jrHHVB7MU1WnG0yPC72ZGZyNXCPShiW08pvxt9kM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover each hypothesis, the product-basis graph and star, normalized graph states, and the finite pure-ensemble definition of formation used by the maximum in Conjecture 6.7. Sections 2.1, 3, 4.1, and 4.2 give the supporting definitions. The nonloop-edge hypothesis supplies precisely the lower dimension bound and the nonzero trace. The first-label star is a member of the compared class, so the pointwise Lean bound retains the original attained maximum. The 2006 paper poses the conjecture and the separately credited fixed Lean declaration refutes it.",
+  "source_digest": "f89261eec1a0dddcd5b5fd02aa54dfbaf58361a6b46f4ccfd50cd3bd88f2d713",
+  "target_id": "proposition"
+}
