@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-084024-CD03-BraunsteinGhoshSeveriniStarFormationMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every factorization $n=pq\\ge 2$ into positive integers, take the product basis of $\\mathbb{C}^p\\otimes\\mathbb{C}^q$ as the vertex labels. Among all connected simple graphs $G$ on this vertex set, the star $K_{1,n-1}$ centered at the first product-basis label maximizes entanglement of formation.\n$$\n\\max_G E_F(\\sigma(G))=E_F(\\sigma(K_{1,n-1})).\n$$",
+          "title": "Braunstein–Ghosh–Severini Conjecture 6.7 on the Star Maximum for Entanglement of Formation",
+          "value": "The conjecture asks whether a single graph shape maximizes the entanglement of normalized graph Laplacians in every fixed bipartite dimension."
+        },
+        "zh": {
+          "statement": "对每个正整数分解 $n=pq\\ge 2$，以 $\\mathbb{C}^p\\otimes\\mathbb{C}^q$ 的积基为顶点标号。在此顶点集上的所有连通简单图 $G$ 中，以第一个积基标号为中心的星图 $K_{1,n-1}$ 达到形成纠缠的最大值。\n$$\n\\max_G E_F(\\sigma(G))=E_F(\\sigma(K_{1,n-1})).\n$$",
+          "title": "Braunstein–Ghosh–Severini 猜想 6.7（星图的形成纠缠极大值）",
+          "value": "这个猜想问，在每组固定的二体系统维数下，星图能否使归一化图拉普拉斯矩阵的形成纠缠达到最大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Samuel L. Braunstein",
+          "Sibasish Ghosh",
+          "Simone Severini"
+        ],
+        "locator": "§6, Conjecture 6.7, p. 18 (PDF p. 18).",
+        "path": "README.md",
+        "prior_credit": "Samuel L. Braunstein, Sibasish Ghosh, and Simone Severini posed Conjecture 6.7. TrureTuring’s fixed Lean declaration BraunsteinGhoshSeveriniStarRefutation.result refutes it using a connected graph on a 2 × 64 product basis.",
+        "revision": "77a11ef5fd2b7cdcdbd3bf4b2c5246c955c7ea68",
+        "sha256": "f89261eec1a0dddcd5b5fd02aa54dfbaf58361a6b46f4ccfd50cd3bd88f2d713"
+      },
+      "state": "preparing",
+      "target_digest": "19c91c72621913c70a8cbaf1a27e1ee7a00ac47a1821f314c7d09e69d60870f4"
+    }
+  }
 }
