@@ -23,8 +23,24 @@ private theorem bgsFormation_eq {p q : ℕ} (ρ : Matrix (Fin p × Fin q) (Fin p
       ⟨e.N, e.weight, e.nonneg, e.le_one, e.total, e.psi, e.unit, e.average⟩
     exact ⟨e', rfl⟩
 
+private theorem bgsSigma_eq {p q : ℕ} (G : SimpleGraph (Fin p × Fin q)) :
+    BGSStar.sigma G = BraunsteinGhoshSeveriniStarRefutation.sigma G := by
+  unfold BGSStar.sigma BraunsteinGhoshSeveriniStarRefutation.sigma
+  unfold BGSStar.degreeSum BraunsteinGhoshSeveriniStarRefutation.degreeSum
+  rfl
+
+private theorem bgsStarGraph_eq (p q : ℕ) :
+    BGSStar.starGraph p q = BraunsteinGhoshSeveriniStarRefutation.starGraph p q := by
+  by_cases h : 0 < p ∧ 0 < q
+  · simp only [BGSStar.starGraph, BraunsteinGhoshSeveriniStarRefutation.starGraph, dif_pos h]
+  · simp only [BGSStar.starGraph, BraunsteinGhoshSeveriniStarRefutation.starGraph, dif_neg h]
+
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro h
+  unfold wishpool_target_prop at h
   apply BraunsteinGhoshSeveriniStarRefutation.result
+  unfold BraunsteinGhoshSeveriniStarRefutation.claim
   intro p q G hConnected hEdges
-  simpa only [bgsFormation_eq] using h p q G hConnected hEdges
+  have hBound := h p q G hConnected hEdges
+  simp only [bgsFormation_eq, bgsSigma_eq, bgsStarGraph_eq] at hBound
+  exact hBound
